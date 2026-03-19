@@ -1,0 +1,19 @@
+from animal import Mamifero
+from inventario import Alimento
+
+print("=== RETO FINAL ===")
+
+leon = Mamifero("M001", "León", 200, True)
+carne = Alimento("Carne", 100)
+
+racion = leon.calcular_racion_diaria()
+
+print(f"El león necesita {racion} kg de comida")
+
+# Simular consumo
+if carne.get_cantidad() >= racion:
+    restante = carne.get_cantidad() - racion
+    print(f"Se consumieron {racion} kg de Carne")
+    print(f"Stock restante: {restante}")
+else:
+    print("No hay suficiente alimento")

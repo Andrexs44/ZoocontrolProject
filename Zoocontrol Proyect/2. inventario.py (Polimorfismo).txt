@@ -1,0 +1,23 @@
+class ItemInventario:
+    def __init__(self, nombre, cantidad):
+        self.__nombre = nombre
+        self.__cantidad = cantidad
+
+    def get_nombre(self):
+        return self.__nombre
+
+    def get_cantidad(self):
+        return self.__cantidad
+
+    def gestionar_uso(self):
+        return "Uso general"
+
+
+class Alimento(ItemInventario):
+    def gestionar_uso(self):
+        return f"Alimento {self.get_nombre()} usado. Stock: {self.get_cantidad()}"
+
+
+class ImplementoAseo(ItemInventario):
+    def gestionar_uso(self):
+        return f"Implemento {self.get_nombre()} asignado. Stock: {self.get_cantidad()}"

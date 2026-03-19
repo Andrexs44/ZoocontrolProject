@@ -1,0 +1,39 @@
+class Animal:
+    def __init__(self, identificador, especie, peso):
+        self.__identificador = identificador
+        self.__especie = especie
+        self.__peso = peso
+
+    def get_identificador(self):
+        return self.__identificador
+
+    def get_especie(self):
+        return self.__especie
+
+    def get_peso(self):
+        return self.__peso
+
+    def set_peso(self, nuevo_peso):
+        if nuevo_peso > 0:
+            self.__peso = nuevo_peso
+        else:
+            print("Error: peso inválido")
+
+    def mostrar_info(self):
+        return f"[{self.__identificador}] {self.__especie} - {self.__peso} kg"
+
+
+class Mamifero(Animal):
+    def __init__(self, identificador, especie, peso, es_carnivoro):
+        super().__init__(identificador, especie, peso)
+        self.__es_carnivoro = es_carnivoro
+
+    def calcular_racion_diaria(self):
+        if self.__es_carnivoro:
+            return self.get_peso() * 0.05
+        return 0
+
+
+class Reptil(Animal):
+    def calcular_racion_diaria(self):
+        return 2
